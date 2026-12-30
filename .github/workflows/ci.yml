@@ -5,9 +5,12 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.actor == 'thehamsti' && (github.event_name != 'pull_request' || (github.event.pull_request.user.login == 'thehamsti' && github.event.pull_request.head.repo.full_name == github.repository)) && 'studio-omarchy-vitals' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
